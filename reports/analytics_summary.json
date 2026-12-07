@@ -1,0 +1,205 @@
+{
+  "data_quality": {
+    "raw_rows": 100000,
+    "clean_rows": 98514,
+    "quarantined_rows": 1486,
+    "pass_rate_pct": 98.51,
+    "rejection_reasons": {
+      "NULL_ISLAND_COORDS": 801,
+      "ZERO_OR_NEG_DISTANCE": 538,
+      "NON_POSITIVE_FARE": 101,
+      "OUT_OF_NYC_BBOX": 43,
+      "INVALID_PASSENGERS": 3
+    },
+    "dimension_row_counts": {
+      "datetime_dim": 15,
+      "passenger_count_dim": 6,
+      "rate_code_dim": 6,
+      "pickup_location_dim": 57259,
+      "dropoff_location_dim": 67209,
+      "payment_type_dim": 4
+    }
+  },
+  "kpis": {
+    "total_revenue_usd": 1605406.56,
+    "total_tips_usd": 183622.42,
+    "fare_amount_stats": {
+      "median": 9.5,
+      "iqr": 8.5,
+      "mean": 13.17,
+      "p95": 36.0
+    },
+    "trip_distance_stats": {
+      "median": 1.68,
+      "iqr": 2.2,
+      "mean": 3.04,
+      "p95": 11.02
+    },
+    "trip_duration_min_stats": {
+      "median": 11.53,
+      "iqr": 11.9,
+      "mean": 16.96,
+      "p95": 35.47
+    }
+  },
+  "by_payment_type": [
+    {
+      "payment_type_name": "Credit card",
+      "trips": 65737,
+      "total_revenue_usd": 1177480.29,
+      "median_fare_usd": 10.0,
+      "median_tip_pct": 21.68
+    },
+    {
+      "payment_type_name": "Cash",
+      "trips": 32633,
+      "total_revenue_usd": 425563.41,
+      "median_fare_usd": 9.0,
+      "median_tip_pct": 0.0
+    },
+    {
+      "payment_type_name": "No charge",
+      "trips": 107,
+      "total_revenue_usd": 1625.68,
+      "median_fare_usd": 10.0,
+      "median_tip_pct": 0.0
+    },
+    {
+      "payment_type_name": "Dispute",
+      "trips": 37,
+      "total_revenue_usd": 737.18,
+      "median_fare_usd": 13.5,
+      "median_tip_pct": 0.0
+    }
+  ],
+  "by_pickup_hour": [
+    {
+      "pick_hour": 0,
+      "trips": 6888,
+      "total_revenue_usd": 118922.69,
+      "median_revenue_usd": 12.8
+    },
+    {
+      "pick_hour": 1,
+      "trips": 4060,
+      "total_revenue_usd": 67248.35,
+      "median_revenue_usd": 12.8
+    },
+    {
+      "pick_hour": 2,
+      "trips": 2546,
+      "total_revenue_usd": 39854.62,
+      "median_revenue_usd": 12.36
+    },
+    {
+      "pick_hour": 3,
+      "trips": 1825,
+      "total_revenue_usd": 30948.61,
+      "median_revenue_usd": 12.95
+    },
+    {
+      "pick_hour": 4,
+      "trips": 1869,
+      "total_revenue_usd": 37065.04,
+      "median_revenue_usd": 13.56
+    },
+    {
+      "pick_hour": 5,
+      "trips": 3604,
+      "total_revenue_usd": 66212.12,
+      "median_revenue_usd": 11.16
+    },
+    {
+      "pick_hour": 6,
+      "trips": 1861,
+      "total_revenue_usd": 31608.23,
+      "median_revenue_usd": 10.3
+    },
+    {
+      "pick_hour": 7,
+      "trips": 9432,
+      "total_revenue_usd": 139480.1,
+      "median_revenue_usd": 11.16
+    },
+    {
+      "pick_hour": 8,
+      "trips": 11577,
+      "total_revenue_usd": 174391.49,
+      "median_revenue_usd": 11.76
+    },
+    {
+      "pick_hour": 9,
+      "trips": 10579,
+      "total_revenue_usd": 164642.84,
+      "median_revenue_usd": 11.8
+    },
+    {
+      "pick_hour": 10,
+      "trips": 9504,
+      "total_revenue_usd": 151947.25,
+      "median_revenue_usd": 11.8
+    },
+    {
+      "pick_hour": 11,
+      "trips": 9494,
+      "total_revenue_usd": 153173.61,
+      "median_revenue_usd": 12.25
+    },
+    {
+      "pick_hour": 12,
+      "trips": 10388,
+      "total_revenue_usd": 169113.68,
+      "median_revenue_usd": 12.25
+    },
+    {
+      "pick_hour": 13,
+      "trips": 10084,
+      "total_revenue_usd": 172650.06,
+      "median_revenue_usd": 12.1
+    },
+    {
+      "pick_hour": 14,
+      "trips": 4803,
+      "total_revenue_usd": 88147.87,
+      "median_revenue_usd": 12.36
+    }
+  ],
+  "by_rate_code": [
+    {
+      "rate_code_name": "Standard rate",
+      "trips": 95999,
+      "total_revenue_usd": 1432952.84,
+      "median_distance_mi": 1.63
+    },
+    {
+      "rate_code_name": "JFK",
+      "trips": 2121,
+      "total_revenue_usd": 138085.03,
+      "median_distance_mi": 18.0
+    },
+    {
+      "rate_code_name": "Newark",
+      "trips": 247,
+      "total_revenue_usd": 22733.29,
+      "median_distance_mi": 17.4
+    },
+    {
+      "rate_code_name": "Negotiated fare",
+      "trips": 114,
+      "total_revenue_usd": 9832.9,
+      "median_distance_mi": 6.9
+    },
+    {
+      "rate_code_name": "Nassau or Westchester",
+      "trips": 32,
+      "total_revenue_usd": 1799.2,
+      "median_distance_mi": 12.31
+    },
+    {
+      "rate_code_name": "Group ride",
+      "trips": 1,
+      "total_revenue_usd": 3.3,
+      "median_distance_mi": 0.1
+    }
+  ]
+}

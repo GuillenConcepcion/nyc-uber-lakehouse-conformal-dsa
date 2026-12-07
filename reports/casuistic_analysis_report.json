@@ -1,0 +1,300 @@
+{
+  "quarantine_summary": {
+    "total_quarantined": 1486,
+    "breakdown": {
+      "NULL_ISLAND_COORDS": 801,
+      "ZERO_OR_NEG_DISTANCE": 538,
+      "NON_POSITIVE_FARE": 101,
+      "OUT_OF_NYC_BBOX": 43,
+      "INVALID_PASSENGERS": 3
+    }
+  },
+  "casuistic_cohorts": [
+    {
+      "case": "Caso 1: Micro-viajes Urbanos (<= 1.5 mi)",
+      "trips": 44177,
+      "share_pct": 44.84,
+      "total_revenue_usd": 379538.74,
+      "median_total_usd": 8.16,
+      "iqr_total_usd": 3.16,
+      "median_rev_per_mile": 9.07,
+      "high_tip_rate_pct": 54.01
+    },
+    {
+      "case": "Caso 2: Rutas Aeroportuarias (JFK / Newark)",
+      "trips": 2368,
+      "share_pct": 2.4,
+      "total_revenue_usd": 160818.32,
+      "median_total_usd": 68.34,
+      "iqr_total_usd": 11.67,
+      "median_rev_per_mile": 3.66,
+      "high_tip_rate_pct": 61.49
+    },
+    {
+      "case": "Caso 3: Pago Electr\u00f3nico (Credit Card)",
+      "trips": 65737,
+      "share_pct": 66.73,
+      "total_revenue_usd": 1177480.29,
+      "median_total_usd": 12.96,
+      "iqr_total_usd": 10.44,
+      "median_rev_per_mile": 7.15,
+      "high_tip_rate_pct": 81.73
+    },
+    {
+      "case": "Caso 4: Pago en Efectivo (Cash)",
+      "trips": 32633,
+      "share_pct": 33.13,
+      "total_revenue_usd": 425563.41,
+      "median_total_usd": 9.8,
+      "iqr_total_usd": 8.0,
+      "median_rev_per_mile": 6.46,
+      "high_tip_rate_pct": 0.0
+    },
+    {
+      "case": "Caso 5: Congesti\u00f3n Hora Pico (7-9h, 17-19h)",
+      "trips": 31588,
+      "share_pct": 32.06,
+      "total_revenue_usd": 478514.43,
+      "median_total_usd": 11.76,
+      "iqr_total_usd": 8.5,
+      "median_rev_per_mile": 7.1,
+      "high_tip_rate_pct": 58.9
+    },
+    {
+      "case": "Caso 6: Yield Extremo (> $20/milla)",
+      "trips": 977,
+      "share_pct": 0.99,
+      "total_revenue_usd": 11921.21,
+      "median_total_usd": 6.3,
+      "iqr_total_usd": 6.0,
+      "median_rev_per_mile": 26.5,
+      "high_tip_rate_pct": 49.95
+    }
+  ],
+  "mathematical_model_1_ols_hc3": {
+    "n_obs": 98514,
+    "r2": 0.8745,
+    "adj_r2": 0.8745,
+    "rmse_usd": 4.813,
+    "coefficients": [
+      {
+        "term": "intercept",
+        "estimate": 4.3595,
+        "se_hc3": 0.2741,
+        "t_stat": 15.91,
+        "p_value": 0.0,
+        "vif": null
+      },
+      {
+        "term": "trip_distance",
+        "estimate": 3.2131,
+        "se_hc3": 0.1115,
+        "t_stat": 28.81,
+        "p_value": 0.0,
+        "vif": 1.658
+      },
+      {
+        "term": "trip_duration_min",
+        "estimate": 0.005,
+        "se_hc3": 0.0008,
+        "t_stat": 6.51,
+        "p_value": 7.747e-11,
+        "vif": 1.02
+      },
+      {
+        "term": "is_credit_card",
+        "estimate": 2.9974,
+        "se_hc3": 0.0527,
+        "t_stat": 56.86,
+        "p_value": 0.0,
+        "vif": 1.015
+      },
+      {
+        "term": "is_airport",
+        "estimate": 3.4416,
+        "se_hc3": 1.4799,
+        "t_stat": 2.33,
+        "p_value": 0.02004,
+        "vif": 1.619
+      },
+      {
+        "term": "is_peak_hour",
+        "estimate": -0.0214,
+        "se_hc3": 0.0556,
+        "t_stat": -0.38,
+        "p_value": 0.7012,
+        "vif": 1.016
+      }
+    ]
+  },
+  "mathematical_model_2_logit_high_tip": {
+    "n_obs": 98514,
+    "mcfadden_pseudo_r2": 0.541,
+    "converged": true,
+    "terms": [
+      {
+        "term": "intercept",
+        "log_odds": -9.5817,
+        "se": 0.7068,
+        "odds_ratio": 0.0001,
+        "or_ci95": [
+          0.0,
+          0.0003
+        ],
+        "p_value": 0.0
+      },
+      {
+        "term": "trip_distance",
+        "log_odds": -0.0287,
+        "se": 0.0024,
+        "odds_ratio": 0.9717,
+        "or_ci95": [
+          0.9671,
+          0.9763
+        ],
+        "p_value": 0.0
+      },
+      {
+        "term": "trip_duration_min",
+        "log_odds": -0.001,
+        "se": 0.0001,
+        "odds_ratio": 0.999,
+        "or_ci95": [
+          0.9988,
+          0.9993
+        ],
+        "p_value": 1.708e-12
+      },
+      {
+        "term": "is_credit_card",
+        "log_odds": 11.2467,
+        "se": 0.7068,
+        "odds_ratio": 22026.4658,
+        "or_ci95": [
+          19174.638,
+          22026.4658
+        ],
+        "p_value": 0.0
+      },
+      {
+        "term": "is_peak_hour",
+        "log_odds": -0.1436,
+        "se": 0.0211,
+        "odds_ratio": 0.8662,
+        "or_ci95": [
+          0.8312,
+          0.9027
+        ],
+        "p_value": 8.984e-12
+      }
+    ]
+  },
+  "hourly_kinematics": [
+    {
+      "pick_hour": 0,
+      "trips": 6871,
+      "median_speed_mph": 16.0,
+      "median_rev_per_mile": 5.19,
+      "median_total_usd": 12.8
+    },
+    {
+      "pick_hour": 1,
+      "trips": 4049,
+      "median_speed_mph": 16.85,
+      "median_rev_per_mile": 5.12,
+      "median_total_usd": 12.8
+    },
+    {
+      "pick_hour": 2,
+      "trips": 2546,
+      "median_speed_mph": 17.16,
+      "median_rev_per_mile": 5.11,
+      "median_total_usd": 12.36
+    },
+    {
+      "pick_hour": 3,
+      "trips": 1823,
+      "median_speed_mph": 17.72,
+      "median_rev_per_mile": 4.88,
+      "median_total_usd": 12.95
+    },
+    {
+      "pick_hour": 4,
+      "trips": 1863,
+      "median_speed_mph": 19.11,
+      "median_rev_per_mile": 4.62,
+      "median_total_usd": 13.56
+    },
+    {
+      "pick_hour": 5,
+      "trips": 3597,
+      "median_speed_mph": 17.52,
+      "median_rev_per_mile": 5.41,
+      "median_total_usd": 11.16
+    },
+    {
+      "pick_hour": 6,
+      "trips": 1860,
+      "median_speed_mph": 15.97,
+      "median_rev_per_mile": 5.29,
+      "median_total_usd": 10.3
+    },
+    {
+      "pick_hour": 7,
+      "trips": 9423,
+      "median_speed_mph": 10.77,
+      "median_rev_per_mile": 6.46,
+      "median_total_usd": 11.16
+    },
+    {
+      "pick_hour": 8,
+      "trips": 11566,
+      "median_speed_mph": 8.87,
+      "median_rev_per_mile": 7.25,
+      "median_total_usd": 11.76
+    },
+    {
+      "pick_hour": 9,
+      "trips": 10575,
+      "median_speed_mph": 8.33,
+      "median_rev_per_mile": 7.54,
+      "median_total_usd": 11.8
+    },
+    {
+      "pick_hour": 10,
+      "trips": 9498,
+      "median_speed_mph": 8.2,
+      "median_rev_per_mile": 7.56,
+      "median_total_usd": 11.8
+    },
+    {
+      "pick_hour": 11,
+      "trips": 9486,
+      "median_speed_mph": 7.98,
+      "median_rev_per_mile": 7.63,
+      "median_total_usd": 12.25
+    },
+    {
+      "pick_hour": 12,
+      "trips": 10381,
+      "median_speed_mph": 7.85,
+      "median_rev_per_mile": 7.79,
+      "median_total_usd": 12.25
+    },
+    {
+      "pick_hour": 13,
+      "trips": 10074,
+      "median_speed_mph": 8.35,
+      "median_rev_per_mile": 7.44,
+      "median_total_usd": 12.2
+    },
+    {
+      "pick_hour": 14,
+      "trips": 4799,
+      "median_speed_mph": 8.23,
+      "median_rev_per_mile": 7.48,
+      "median_total_usd": 12.36
+    }
+  ],
+  "figure_path": "D:\\LabD\\Proyecto Odysseus\\experiments\\uber-etl-pipeline-data-engineering-project\\reports\\figures\\uber_casuistic_mathematical_model.png"
+}

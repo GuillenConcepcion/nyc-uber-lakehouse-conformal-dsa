@@ -1,0 +1,271 @@
+{
+  "descriptive_statistics": {
+    "total_amount": {
+      "n": 98514,
+      "median": 11.8,
+      "median_ci95": [
+        11.76,
+        12.095
+      ],
+      "iqr": 9.7,
+      "mean": 16.296,
+      "std": 13.587,
+      "skewness": 2.992,
+      "kurtosis": 15.784,
+      "p05": 5.8,
+      "p95": 47.16,
+      "normality_k2_stat": 3176.02,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "fare_amount": {
+      "n": 98514,
+      "median": 9.5,
+      "median_ci95": [
+        9.5,
+        10.0
+      ],
+      "iqr": 8.5,
+      "mean": 13.166,
+      "std": 10.77,
+      "skewness": 2.901,
+      "kurtosis": 18.662,
+      "p05": 4.5,
+      "p95": 36.0,
+      "normality_k2_stat": 2947.88,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "tip_amount": {
+      "n": 98514,
+      "median": 1.36,
+      "median_ci95": [
+        1.26,
+        1.36
+      ],
+      "iqr": 2.46,
+      "mean": 1.864,
+      "std": 2.529,
+      "skewness": 3.499,
+      "kurtosis": 33.817,
+      "p05": 0.0,
+      "p95": 6.87,
+      "normality_k2_stat": 3385.25,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "tip_pct": {
+      "n": 98514,
+      "median": 18.27,
+      "median_ci95": [
+        18.18,
+        20.0
+      ],
+      "iqr": 22.44,
+      "mean": 13.999,
+      "std": 12.723,
+      "skewness": 3.411,
+      "kurtosis": 101.258,
+      "p05": 0.0,
+      "p95": 30.37,
+      "normality_k2_stat": 2217.58,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "trip_distance": {
+      "n": 98514,
+      "median": 1.68,
+      "median_ci95": [
+        1.645,
+        1.71
+      ],
+      "iqr": 2.2,
+      "mean": 3.042,
+      "std": 3.781,
+      "skewness": 3.875,
+      "kurtosis": 63.047,
+      "p05": 0.51,
+      "p95": 11.02,
+      "normality_k2_stat": 3229.23,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "trip_duration_min": {
+      "n": 98514,
+      "median": 11.53,
+      "median_ci95": [
+        11.322,
+        11.75
+      ],
+      "iqr": 11.9,
+      "mean": 16.962,
+      "std": 60.9,
+      "skewness": 21.93,
+      "kurtosis": 497.577,
+      "p05": 3.07,
+      "p95": 35.47,
+      "normality_k2_stat": 12151.23,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "revenue_per_mile": {
+      "n": 98514,
+      "median": 6.9,
+      "median_ci95": [
+        6.85,
+        6.99
+      ],
+      "iqr": 3.87,
+      "mean": 8.421,
+      "std": 50.525,
+      "skewness": 102.266,
+      "kurtosis": 12236.956,
+      "p05": 3.64,
+      "p95": 13.53,
+      "normality_k2_stat": 17212.9,
+      "normality_p_value": 0.0,
+      "is_normal_alpha_05": false
+    },
+    "passenger_count": {
+      "n": 98514,
+      "median": 1.0,
+      "median_ci95": [
+        1.0,
+        1.0
+      ],
+      "iqr": 1.0,
+      "mean": 1.93,
+      "std": 1.59,
+      "skewness": 1.574,
+      "kurtosis": 0.971,
+      "p05": 1.0,
+      "p95": 6.0,
+      "normality_k2_stat": 1089.01,
+      "normality_p_value": 3.343e-237,
+      "is_normal_alpha_05": false
+    }
+  },
+  "inferential_tests": {
+    "mann_whitney_peak_vs_offpeak_total": {
+      "peak_median_usd": 11.76,
+      "offpeak_median_usd": 12.3,
+      "u_statistic": 1001159075.0,
+      "p_value": 5.142e-41,
+      "significant_alpha_05": true
+    },
+    "mann_whitney_peak_vs_offpeak_rev_per_mile": {
+      "peak_median_usd_mi": 7.1,
+      "offpeak_median_usd_mi": 6.78,
+      "u_statistic": 1139672122.0,
+      "p_value": 1.413e-87,
+      "significant_alpha_05": true
+    },
+    "mann_whitney_credit_card_vs_cash_total": {
+      "credit_card_median_usd": 12.96,
+      "cash_median_usd": 9.8,
+      "u_statistic": 1396587132.5,
+      "p_value": 0.0,
+      "significant_alpha_05": true
+    },
+    "kruskal_wallis_rate_code_total": {
+      "h_statistic": 7177.31,
+      "p_value": 0.0,
+      "significant_alpha_05": true
+    },
+    "kruskal_wallis_hourly_rev_per_mile": {
+      "h_statistic": 11304.85,
+      "p_value": 0.0,
+      "significant_alpha_05": true
+    },
+    "chi2_payment_type_vs_high_tip": {
+      "chi2_statistic": 58918.86,
+      "dof": 3,
+      "p_value": 0.0,
+      "cramers_v": 0.7734,
+      "significant_alpha_05": true
+    }
+  },
+  "significant_variables_ranking": [
+    {
+      "variable": "fare_amount",
+      "spearman_vs_total_amount": 0.9822,
+      "abs_spearman_total": 0.9822,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": -0.0444,
+      "p_val_tip": 3.727e-44
+    },
+    {
+      "variable": "trip_duration_min",
+      "spearman_vs_total_amount": 0.9267,
+      "abs_spearman_total": 0.9267,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": -0.0479,
+      "p_val_tip": 4.366e-51
+    },
+    {
+      "variable": "trip_distance",
+      "spearman_vs_total_amount": 0.9156,
+      "abs_spearman_total": 0.9156,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": -0.033,
+      "p_val_tip": 4.417e-25
+    },
+    {
+      "variable": "tip_amount",
+      "spearman_vs_total_amount": 0.5446,
+      "abs_spearman_total": 0.5446,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": 0.7802,
+      "p_val_tip": 0.0
+    },
+    {
+      "variable": "rate_code_id",
+      "spearman_vs_total_amount": 0.2697,
+      "abs_spearman_total": 0.2697,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": 0.0196,
+      "p_val_tip": 8.36e-10
+    },
+    {
+      "variable": "payment_type_id",
+      "spearman_vs_total_amount": -0.2456,
+      "abs_spearman_total": 0.2456,
+      "p_val_total": 0.0,
+      "spearman_vs_tip_pct": -0.7995,
+      "p_val_tip": 0.0
+    },
+    {
+      "variable": "pickup_latitude",
+      "spearman_vs_total_amount": -0.0912,
+      "abs_spearman_total": 0.0912,
+      "p_val_total": 5.147e-181,
+      "spearman_vs_tip_pct": -0.0282,
+      "p_val_tip": 8.097e-19
+    },
+    {
+      "variable": "pickup_longitude",
+      "spearman_vs_total_amount": 0.0573,
+      "abs_spearman_total": 0.0573,
+      "p_val_total": 2.038e-72,
+      "spearman_vs_tip_pct": -0.0468,
+      "p_val_tip": 6.524e-49
+    },
+    {
+      "variable": "pick_hour",
+      "spearman_vs_total_amount": 0.0083,
+      "abs_spearman_total": 0.0083,
+      "p_val_total": 0.008867,
+      "spearman_vs_tip_pct": -0.0091,
+      "p_val_tip": 0.004465
+    },
+    {
+      "variable": "passenger_count",
+      "spearman_vs_total_amount": 0.0009,
+      "abs_spearman_total": 0.0009,
+      "p_val_total": 0.7809,
+      "spearman_vs_tip_pct": 0.0016,
+      "p_val_tip": 0.6183
+    }
+  ],
+  "artifact_figure_path": "D:\\LabD\\Proyecto Odysseus\\experiments\\uber-etl-pipeline-data-engineering-project\\reports\\figures\\uber_significant_variables_artifact.png"
+}

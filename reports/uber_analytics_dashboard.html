@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uber TLC Lakehouse &amp; Data Quality Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --border:#253659; --text:#e2e8f0; --muted:#94a3b8; --teal:#14b8a6; --sky:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .header { background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin-bottom:20px; }
+    .header h1 { font-size:1.5rem; margin-bottom:6px; }
+    .header p { color:var(--muted); font-size:0.9rem; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:20px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .kpi-label { font-size:0.76rem; color:var(--muted); text-transform:uppercase; }
+    .kpi-val { font-size:1.55rem; font-weight:700; margin-top:4px; }
+    .kpi-sub { font-size:0.78rem; color:var(--teal); margin-top:4px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:18px; margin-bottom:18px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .panel h3 { font-size:1rem; margin-bottom:12px; color:var(--sky); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🚕 Uber TLC Star-Schema Lakehouse &amp; Data Quality Cockpit</h1>
+    <p>Lead Architect: <strong>Guillén Concepción</strong> (Senior Data Scientist &amp; MLOps Engineer) • Parquet Warehouse + DQ Quarantine</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Viajes Válidos (Pass Rate)</div>
+      <div class="kpi-val">98,514</div>
+      <div class="kpi-sub">98.51% válidos (1,486 en cuarentena)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ingresos Totales</div>
+      <div class="kpi-val">$1,605,406.56</div>
+      <div class="kpi-sub">Propinas: $183,622.42</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Tarifa Mediana (IQR)</div>
+      <div class="kpi-val">$9.5</div>
+      <div class="kpi-sub">IQR: $8.5 • P95: $36.0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Distancia / Duración Mediana</div>
+      <div class="kpi-val">1.68 mi</div>
+      <div class="kpi-sub">11.53 min (IQR: 11.9 min)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Modelo Tarifa (GroupKFold + CQR)</div>
+      <div class="kpi-val">R² = 0.965</div>
+      <div class="kpi-sub">MAE: $1.0 • Cobertura 90%: 90.0%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Propensión Alta Propina (≥15%)</div>
+      <div class="kpi-val">AUC = 0.892</div>
+      <div class="kpi-sub">F1: 0.895 • Anomalías IF: 2.0%</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>📈 Demanda e Ingresos por Hora de Recogida</h3>
+      <div id="hour-chart" style="height:310px;"></div>
+    </div>
+    <div class="panel">
+      <h3>💳 Ingresos y Propina Mediana (%) por Método de Pago</h3>
+      <div id="pay-chart" style="height:310px;"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>🛡️ Auditoría de Calidad de Datos (Anomalías Detectadas)</h3>
+      <div id="dq-chart" style="height:300px;"></div>
+    </div>
+    <div class="panel">
+      <h3>🏷️ Distribución por Tarifa (Ratecode)</h3>
+      <div id="rate-chart" style="height:300px;"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>🧠 Importancia de Variables (Permutation Importance · Tarifa)</h3>
+      <div id="imp-chart" style="height:300px;"></div>
+    </div>
+    <div class="panel">
+      <h3>🚕 Yield Mediano por Milla ($/mi) &amp; Estrategia de Despacho Horaria</h3>
+      <div id="dispatch-chart" style="height:300px;"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>📐 Variables Más Significativas vs. Tarifa Total (Spearman ρ_S)</h3>
+      <div id="spearman-chart" style="height:310px;"></div>
+    </div>
+    <div class="panel">
+      <h3>🧪 Pruebas de Hipótesis No Paramétricas (α = 0.05)</h3>
+      <ul style="list-style:none; font-size:0.88rem; line-height:1.8; color:#cbd5e1;">
+        <li>• <strong>Mann-Whitney U (Hora Pico vs. Valle $/mi):</strong> Mediana <code>$7.1</code> vs <code>$6.78</code> (p = <code>1.413e-87</code>)</li>
+        <li>• <strong>Mann-Whitney U (Tarjeta vs. Efectivo Total):</strong> Mediana <code>$12.96</code> vs <code>$9.8</code> (p = <code>0.0</code>)</li>
+        <li>• <strong>Kruskal-Wallis H (Tarifas Ratecode):</strong> H = <code>7,177.31</code> (p = <code>0.0</code>)</li>
+        <li>• <strong>Kruskal-Wallis H (Yield Horario $/mi):</strong> H = <code>11,304.85</code> (p = <code>0.0</code>)</li>
+        <li>• <strong>Chi-Cuadrado (Pago vs. Alta Propina ≥15%):</strong> χ² = <code>58,918.86</code>, V de Cramér = <code>0.7734</code> (p = <code>0.0</code>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px; overflow-x:auto;">
+    <h3>📊 Estadística Descriptiva Robusta (Mediana, IC 95% Bootstrap, IQR, Asimetría y Normalidad K²)</h3>
+    <table style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+      <thead><tr style="border-bottom:1px solid #253659; color:#94a3b8;"><th>Variable</th><th>Mediana</th><th>IC 95% Mediana</th><th>IQR</th><th>Media</th><th>Asimetría</th><th>P95</th><th>Normalidad p</th></tr></thead>
+      <tbody><tr><td><code>total_amount</code></td><td><strong>11.8</strong></td><td>[11.76, 12.095]</td><td>9.7</td><td>16.296</td><td>2.992</td><td>47.16</td><td>0.0</td></tr><tr><td><code>fare_amount</code></td><td><strong>9.5</strong></td><td>[9.5, 10.0]</td><td>8.5</td><td>13.166</td><td>2.901</td><td>36.0</td><td>0.0</td></tr><tr><td><code>tip_amount</code></td><td><strong>1.36</strong></td><td>[1.26, 1.36]</td><td>2.46</td><td>1.864</td><td>3.499</td><td>6.87</td><td>0.0</td></tr><tr><td><code>tip_pct</code></td><td><strong>18.27</strong></td><td>[18.18, 20.0]</td><td>22.44</td><td>13.999</td><td>3.411</td><td>30.37</td><td>0.0</td></tr><tr><td><code>trip_distance</code></td><td><strong>1.68</strong></td><td>[1.645, 1.71]</td><td>2.2</td><td>3.042</td><td>3.875</td><td>11.02</td><td>0.0</td></tr><tr><td><code>trip_duration_min</code></td><td><strong>11.53</strong></td><td>[11.322, 11.75]</td><td>11.9</td><td>16.962</td><td>21.93</td><td>35.47</td><td>0.0</td></tr><tr><td><code>revenue_per_mile</code></td><td><strong>6.9</strong></td><td>[6.85, 6.99]</td><td>3.87</td><td>8.421</td><td>102.266</td><td>13.53</td><td>0.0</td></tr><tr><td><code>passenger_count</code></td><td><strong>1.0</strong></td><td>[1.0, 1.0]</td><td>1.0</td><td>1.93</td><td>1.574</td><td>6.0</td><td>3.343e-237</td></tr></tbody>
+    </table>
+  </div>
+
+  <script>
+    const BY_HOUR = [{"pick_hour": 0, "trips": 6888, "total_revenue_usd": 118922.69, "median_revenue_usd": 12.8}, {"pick_hour": 1, "trips": 4060, "total_revenue_usd": 67248.35, "median_revenue_usd": 12.8}, {"pick_hour": 2, "trips": 2546, "total_revenue_usd": 39854.62, "median_revenue_usd": 12.36}, {"pick_hour": 3, "trips": 1825, "total_revenue_usd": 30948.61, "median_revenue_usd": 12.95}, {"pick_hour": 4, "trips": 1869, "total_revenue_usd": 37065.04, "median_revenue_usd": 13.56}, {"pick_hour": 5, "trips": 3604, "total_revenue_usd": 66212.12, "median_revenue_usd": 11.16}, {"pick_hour": 6, "trips": 1861, "total_revenue_usd": 31608.23, "median_revenue_usd": 10.3}, {"pick_hour": 7, "trips": 9432, "total_revenue_usd": 139480.1, "median_revenue_usd": 11.16}, {"pick_hour": 8, "trips": 11577, "total_revenue_usd": 174391.49, "median_revenue_usd": 11.76}, {"pick_hour": 9, "trips": 10579, "total_revenue_usd": 164642.84, "median_revenue_usd": 11.8}, {"pick_hour": 10, "trips": 9504, "total_revenue_usd": 151947.25, "median_revenue_usd": 11.8}, {"pick_hour": 11, "trips": 9494, "total_revenue_usd": 153173.61, "median_revenue_usd": 12.25}, {"pick_hour": 12, "trips": 10388, "total_revenue_usd": 169113.68, "median_revenue_usd": 12.25}, {"pick_hour": 13, "trips": 10084, "total_revenue_usd": 172650.06, "median_revenue_usd": 12.1}, {"pick_hour": 14, "trips": 4803, "total_revenue_usd": 88147.87, "median_revenue_usd": 12.36}];
+    const BY_PAY = [{"payment_type_name": "Credit card", "trips": 65737, "total_revenue_usd": 1177480.29, "median_fare_usd": 10.0, "median_tip_pct": 21.68}, {"payment_type_name": "Cash", "trips": 32633, "total_revenue_usd": 425563.41, "median_fare_usd": 9.0, "median_tip_pct": 0.0}, {"payment_type_name": "No charge", "trips": 107, "total_revenue_usd": 1625.68, "median_fare_usd": 10.0, "median_tip_pct": 0.0}, {"payment_type_name": "Dispute", "trips": 37, "total_revenue_usd": 737.18, "median_fare_usd": 13.5, "median_tip_pct": 0.0}];
+    const BY_RATE = [{"rate_code_name": "Standard rate", "trips": 95999, "total_revenue_usd": 1432952.84, "median_distance_mi": 1.63}, {"rate_code_name": "JFK", "trips": 2121, "total_revenue_usd": 138085.03, "median_distance_mi": 18.0}, {"rate_code_name": "Newark", "trips": 247, "total_revenue_usd": 22733.29, "median_distance_mi": 17.4}, {"rate_code_name": "Negotiated fare", "trips": 114, "total_revenue_usd": 9832.9, "median_distance_mi": 6.9}, {"rate_code_name": "Nassau or Westchester", "trips": 32, "total_revenue_usd": 1799.2, "median_distance_mi": 12.31}, {"rate_code_name": "Group ride", "trips": 1, "total_revenue_usd": 3.3, "median_distance_mi": 0.1}];
+    const DQ = {"raw_rows": 100000, "clean_rows": 98514, "quarantined_rows": 1486, "pass_rate_pct": 98.51, "rejection_reasons": {"NULL_ISLAND_COORDS": 801, "ZERO_OR_NEG_DISTANCE": 538, "NON_POSITIVE_FARE": 101, "OUT_OF_NYC_BBOX": 43, "INVALID_PASSENGERS": 3}, "dimension_row_counts": {"datetime_dim": 15, "passenger_count_dim": 6, "rate_code_dim": 6, "pickup_location_dim": 57259, "dropoff_location_dim": 67209, "payment_type_dim": 4}};
+    const TOP_FEATS = [{"feature": "trip_distance", "importance_mean": 1.1432}, {"feature": "trip_duration_min", "importance_mean": 0.1366}, {"feature": "rate_code_id", "importance_mean": 0.1094}, {"feature": "payment_type_id", "importance_mean": 0.0241}, {"feature": "pickup_latitude", "importance_mean": 0.0133}, {"feature": "pick_hour", "importance_mean": 0.0052}];
+    const HOURLY_POL = [{"pick_hour": 0, "trips": 6888, "median_total_usd": 12.8, "median_rev_per_mile": 5.19, "high_tip_share_pct": 52.34, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 1, "trips": 4060, "median_total_usd": 12.8, "median_rev_per_mile": 5.12, "high_tip_share_pct": 48.87, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 2, "trips": 2546, "median_total_usd": 12.36, "median_rev_per_mile": 5.11, "high_tip_share_pct": 45.99, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 3, "trips": 1825, "median_total_usd": 12.95, "median_rev_per_mile": 4.88, "high_tip_share_pct": 40.6, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 4, "trips": 1869, "median_total_usd": 13.56, "median_rev_per_mile": 4.63, "high_tip_share_pct": 41.14, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 5, "trips": 3604, "median_total_usd": 11.16, "median_rev_per_mile": 5.42, "high_tip_share_pct": 51.58, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 6, "trips": 1861, "median_total_usd": 10.3, "median_rev_per_mile": 5.29, "high_tip_share_pct": 51.42, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 7, "trips": 9432, "median_total_usd": 11.16, "median_rev_per_mile": 6.46, "high_tip_share_pct": 58.42, "recommended_strategy": "STANDARD_CRUISE"}, {"pick_hour": 8, "trips": 11577, "median_total_usd": 11.76, "median_rev_per_mile": 7.25, "high_tip_share_pct": 59.24, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 9, "trips": 10579, "median_total_usd": 11.8, "median_rev_per_mile": 7.54, "high_tip_share_pct": 58.95, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 10, "trips": 9504, "median_total_usd": 11.8, "median_rev_per_mile": 7.56, "high_tip_share_pct": 56.62, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 11, "trips": 9494, "median_total_usd": 12.25, "median_rev_per_mile": 7.63, "high_tip_share_pct": 54.01, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 12, "trips": 10388, "median_total_usd": 12.25, "median_rev_per_mile": 7.8, "high_tip_share_pct": 53.63, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 13, "trips": 10084, "median_total_usd": 12.1, "median_rev_per_mile": 7.44, "high_tip_share_pct": 53.63, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}, {"pick_hour": 14, "trips": 4803, "median_total_usd": 12.36, "median_rev_per_mile": 7.48, "high_tip_share_pct": 53.13, "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"}];
+    const SIG_VARS = [{"variable": "trip_duration_min", "spearman_vs_total_amount": 0.9267, "abs_spearman_total": 0.9267, "p_val_total": 0.0, "spearman_vs_tip_pct": -0.0479, "p_val_tip": 4.366e-51}, {"variable": "trip_distance", "spearman_vs_total_amount": 0.9156, "abs_spearman_total": 0.9156, "p_val_total": 0.0, "spearman_vs_tip_pct": -0.033, "p_val_tip": 4.417e-25}, {"variable": "rate_code_id", "spearman_vs_total_amount": 0.2697, "abs_spearman_total": 0.2697, "p_val_total": 0.0, "spearman_vs_tip_pct": 0.0196, "p_val_tip": 8.36e-10}, {"variable": "payment_type_id", "spearman_vs_total_amount": -0.2456, "abs_spearman_total": 0.2456, "p_val_total": 0.0, "spearman_vs_tip_pct": -0.7995, "p_val_tip": 0.0}, {"variable": "pickup_latitude", "spearman_vs_total_amount": -0.0912, "abs_spearman_total": 0.0912, "p_val_total": 5.147e-181, "spearman_vs_tip_pct": -0.0282, "p_val_tip": 8.097e-19}, {"variable": "pickup_longitude", "spearman_vs_total_amount": 0.0573, "abs_spearman_total": 0.0573, "p_val_total": 2.038e-72, "spearman_vs_tip_pct": -0.0468, "p_val_tip": 6.524e-49}, {"variable": "pick_hour", "spearman_vs_total_amount": 0.0083, "abs_spearman_total": 0.0083, "p_val_total": 0.008867, "spearman_vs_tip_pct": -0.0091, "p_val_tip": 0.004465}, {"variable": "passenger_count", "spearman_vs_total_amount": 0.0009, "abs_spearman_total": 0.0009, "p_val_total": 0.7809, "spearman_vs_tip_pct": 0.0016, "p_val_tip": 0.6183}];
+    const REJ_KEYS = Object.keys(DQ.rejection_reasons || {});
+    const REJ_VALS = REJ_KEYS.map(k => DQ.rejection_reasons[k]);
+
+    Plotly.newPlot('hour-chart', [
+      { type:'bar', name:'Viajes', x:BY_HOUR.map(r=>r.pick_hour), y:BY_HOUR.map(r=>r.trips), marker:{color:'#38bdf8'} }
+    ], { margin:{t:15,b:40,l:50,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{title:'Hora (0-23)', color:'#e2e8f0'}, yaxis:{title:'Viajes', color:'#e2e8f0', gridcolor:'#1e293b'} }, {displayModeBar:false});
+
+    Plotly.newPlot('pay-chart', [
+      { type:'bar', name:'Ingresos ($)', x:BY_PAY.map(r=>r.payment_type_name), y:BY_PAY.map(r=>r.total_revenue_usd), marker:{color:'#14b8a6'} }
+    ], { margin:{t:15,b:45,l:60,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{color:'#e2e8f0'}, yaxis:{title:'USD ($)', color:'#e2e8f0', gridcolor:'#1e293b'} }, {displayModeBar:false});
+
+    Plotly.newPlot('dq-chart', [{
+      type:'bar', orientation:'h',
+      y:REJ_KEYS,
+      x:REJ_VALS,
+      marker:{color:'#f59e0b'}
+    }], { margin:{t:15,b:40,l:175,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{title:'Registros en Cuarentena', color:'#e2e8f0', gridcolor:'#1e293b'}, yaxis:{color:'#e2e8f0'} }, {displayModeBar:false});
+
+    Plotly.newPlot('rate-chart', [{
+      type:'bar', x:BY_RATE.map(r=>r.rate_code_name), y:BY_RATE.map(r=>r.trips), marker:{color:'#8b5cf6'}
+    }], { margin:{t:15,b:55,l:55,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{color:'#e2e8f0'}, yaxis:{title:'Viajes', color:'#e2e8f0', gridcolor:'#1e293b'} }, {displayModeBar:false});
+
+    Plotly.newPlot('imp-chart', [{
+      type:'bar', orientation:'h',
+      y:TOP_FEATS.map(f=>f.feature).reverse(),
+      x:TOP_FEATS.map(f=>f.importance_mean).reverse(),
+      marker:{color:'#10b981'}
+    }], { margin:{t:15,b:40,l:140,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{title:'Permutation Importance', color:'#e2e8f0', gridcolor:'#1e293b'}, yaxis:{color:'#e2e8f0'} }, {displayModeBar:false});
+
+    Plotly.newPlot('dispatch-chart', [{
+      type:'bar',
+      x:HOURLY_POL.map(h=>h.pick_hour),
+      y:HOURLY_POL.map(h=>h.median_rev_per_mile),
+      marker:{color:HOURLY_POL.map(h=>h.recommended_strategy==='HIGH_YIELD_SURGE_ZONE' ? '#f59e0b' : '#38bdf8')}
+    }], { margin:{t:15,b:40,l:55,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{title:'Hora (0-23)', color:'#e2e8f0'}, yaxis:{title:'Mediana $/milla', color:'#e2e8f0', gridcolor:'#1e293b'} }, {displayModeBar:false});
+
+    Plotly.newPlot('spearman-chart', [{
+      type:'bar', orientation:'h',
+      y:SIG_VARS.map(v=>v.variable).reverse(),
+      x:SIG_VARS.map(v=>v.spearman_vs_total_amount).reverse(),
+      marker:{color:SIG_VARS.map(v=>v.spearman_vs_total_amount>=0 ? '#14b8a6' : '#ef4444').reverse()}
+    }], { margin:{t:15,b:40,l:135,r:15}, paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', xaxis:{title:'Spearman ρ_S vs total_amount', color:'#e2e8f0', gridcolor:'#1e293b'}, yaxis:{color:'#e2e8f0'} }, {displayModeBar:false});
+  </script>
+</body>
+</html>

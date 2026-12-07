@@ -1,25 +1,15 @@
-# Install Python and pip 
-sudo apt-get update
+# Modern Reproducible Setup (Virtual Environment + Pinned Dependencies)
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 
-sudo apt-get install python3-distutils
+pip install --upgrade pip
+pip install -r requirements.txt
 
-sudo apt-get install python3-apt
+# Optional Cloud / Mage Orchestration:
+# pip install mage-ai google-cloud-bigquery
 
-sudo apt-get install wget
-
-wget https://bootstrap.pypa.io/get-pip.py
-
-sudo python3 get-pip.py
-
-
-# Install Mage
-sudo pip3 install mage-ai
-
-# Install Pandas
-sudo pip3 install pandas
-
-# Install Google Cloud Library
-sudo pip3 install google-cloud
-
-sudo pip3 install google-cloud-bigquery
-
+# Run Local Lakehouse ETL, Dashboard & Automated Tests:
+python -m src.etl_pipeline
+python -m src.dashboard
+python -m pytest tests/ -v

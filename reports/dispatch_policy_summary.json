@@ -1,0 +1,125 @@
+{
+  "total_clean_trips": 98514,
+  "hourly_policy": [
+    {
+      "pick_hour": 0,
+      "trips": 6888,
+      "median_total_usd": 12.8,
+      "median_rev_per_mile": 5.19,
+      "high_tip_share_pct": 52.34,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 1,
+      "trips": 4060,
+      "median_total_usd": 12.8,
+      "median_rev_per_mile": 5.12,
+      "high_tip_share_pct": 48.87,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 2,
+      "trips": 2546,
+      "median_total_usd": 12.36,
+      "median_rev_per_mile": 5.11,
+      "high_tip_share_pct": 45.99,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 3,
+      "trips": 1825,
+      "median_total_usd": 12.95,
+      "median_rev_per_mile": 4.88,
+      "high_tip_share_pct": 40.6,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 4,
+      "trips": 1869,
+      "median_total_usd": 13.56,
+      "median_rev_per_mile": 4.63,
+      "high_tip_share_pct": 41.14,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 5,
+      "trips": 3604,
+      "median_total_usd": 11.16,
+      "median_rev_per_mile": 5.42,
+      "high_tip_share_pct": 51.58,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 6,
+      "trips": 1861,
+      "median_total_usd": 10.3,
+      "median_rev_per_mile": 5.29,
+      "high_tip_share_pct": 51.42,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 7,
+      "trips": 9432,
+      "median_total_usd": 11.16,
+      "median_rev_per_mile": 6.46,
+      "high_tip_share_pct": 58.42,
+      "recommended_strategy": "STANDARD_CRUISE"
+    },
+    {
+      "pick_hour": 8,
+      "trips": 11577,
+      "median_total_usd": 11.76,
+      "median_rev_per_mile": 7.25,
+      "high_tip_share_pct": 59.24,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 9,
+      "trips": 10579,
+      "median_total_usd": 11.8,
+      "median_rev_per_mile": 7.54,
+      "high_tip_share_pct": 58.95,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 10,
+      "trips": 9504,
+      "median_total_usd": 11.8,
+      "median_rev_per_mile": 7.56,
+      "high_tip_share_pct": 56.62,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 11,
+      "trips": 9494,
+      "median_total_usd": 12.25,
+      "median_rev_per_mile": 7.63,
+      "high_tip_share_pct": 54.01,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 12,
+      "trips": 10388,
+      "median_total_usd": 12.25,
+      "median_rev_per_mile": 7.8,
+      "high_tip_share_pct": 53.63,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 13,
+      "trips": 10084,
+      "median_total_usd": 12.1,
+      "median_rev_per_mile": 7.44,
+      "high_tip_share_pct": 53.63,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    },
+    {
+      "pick_hour": 14,
+      "trips": 4803,
+      "median_total_usd": 12.36,
+      "median_rev_per_mile": 7.48,
+      "high_tip_share_pct": 53.13,
+      "recommended_strategy": "HIGH_YIELD_SURGE_ZONE"
+    }
+  ]
+}

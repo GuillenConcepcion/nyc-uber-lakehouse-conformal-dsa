@@ -1,0 +1,47 @@
+{
+  "sample_rows": 8000,
+  "cv_scheme": "GroupKFold(5, groups=datetime_id)",
+  "fare_prediction": {
+    "model": "HistGradientBoostingRegressor + Split-Conformal 90%",
+    "oof_r2": 0.9648,
+    "oof_mae_usd": 1.0,
+    "conformal_q90_halfwidth_usd": 2.16,
+    "empirical_90_coverage_pct": 90.0
+  },
+  "high_tip_propensity": {
+    "target": "tip_pct >= 15%",
+    "positive_rate_pct": 53.99,
+    "oof_roc_auc": 0.8916,
+    "oof_f1": 0.8952
+  },
+  "anomaly_detection": {
+    "model": "IsolationForest(contamination=0.02)",
+    "flagged_anomalies_pct": 2.0
+  },
+  "top_features": [
+    {
+      "feature": "trip_distance",
+      "importance_mean": 1.1432
+    },
+    {
+      "feature": "trip_duration_min",
+      "importance_mean": 0.1366
+    },
+    {
+      "feature": "rate_code_id",
+      "importance_mean": 0.1094
+    },
+    {
+      "feature": "payment_type_id",
+      "importance_mean": 0.0241
+    },
+    {
+      "feature": "pickup_latitude",
+      "importance_mean": 0.0133
+    },
+    {
+      "feature": "pick_hour",
+      "importance_mean": 0.0052
+    }
+  ]
+}
